@@ -1,0 +1,12 @@
+clear; clc; close all;
+format long g;
+A = [1/10+1/20, -1/10, -1/20;
+     -1/10, 1/10+1/50+1/40, -1/40;
+     -1/20, -1/40, 1/20+1/40];
+b = [5;0;2];
+V = Gauss(A,b);
+phan_du = A*V-b;
+doi_chieu = A\b;
+disp('Điện thế V1, V2, V3 (V):'); disp(V);
+disp('Phần dư A*V-b (A):'); disp(phan_du);
+fprintf('Sai lệch với phép chia trái: %.3e\n',max(abs(V-doi_chieu)));

@@ -1,0 +1,10 @@
+clear; clc; close all;
+syms x;
+fx = x-sin(x)-sym(1)/4;
+fp = sin(x)+sym(1)/4;
+a = 1; b = 2; saiso = 0.005;
+[r1,n1] = chiadoi(fx,a,b,saiso);
+[r2,n2] = lap(fx,fp,a,b,saiso);
+[r3,n3] = tieptuyen(fx,a,b,saiso);
+[r4,n4] = daycung(fx,a,b,saiso);
+disp([r1,n1; r2,n2; r3,n3; r4,n4]);

@@ -1,0 +1,16 @@
+clear; clc; close all;
+R = 10;
+i = 0:1:10;
+v = R*i;
+P = R*i.^2;
+disp([i(:), v(:), P(:)]);
+figure(1);
+subplot(2,1,1);
+plot(i,v,'b-o'); grid on;
+xlabel('Dòng điện i (A)'); ylabel('Điện áp v (V)');
+title('Điện áp trên điện trở 10 Ω');
+subplot(2,1,2);
+plot(i,P,'r-o'); grid on;
+xlabel('Dòng điện i (A)'); ylabel('Công suất P (W)');
+title('Công suất tiêu tán trên điện trở 10 Ω');
+print(gcf,'lab1_bai1.png','-dpng','-r180');

@@ -1,0 +1,10 @@
+clear; clc; close all;
+t = 0:1:50;
+v = 10*(1-exp(-0.2*t));
+disp([t(:),v(:)]);
+figure(1);
+plot(t,v,'b-o'); grid on;
+xlabel('Thời gian t (s)'); ylabel('Điện áp v (V)');
+title('Điện áp nạp của tụ điện');
+axis([0 50 0 10.5]);
+print(gcf,'lab1_bai2.png','-dpng','-r180');

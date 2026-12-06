@@ -1,0 +1,9 @@
+bai1_ohm;
+bai2_tu_nap;
+bai3a_rl_duong;
+bai3b_rl_diem;
+bai3c_rl_subplot;
+bai3d_rl_figure;
+bai4_dien_the_nut;
+bai5_dong_cau;
+bai6_rc_xung;

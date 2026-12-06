@@ -1,50 +1,49 @@
-# Numerical Methods Coursework in MATLAB
+# Numerical Methods Laboratory in MATLAB
 
-<p align="center">
-  <img src="docs/banner.svg" alt="Numerical Methods MATLAB coursework banner" width="100%" />
-</p>
+MATLAB coursework on circuit modeling and numerical analysis. The lab collection includes eight script-based labs, two App Designer sessions, Typst report sources, and the submitted PDFs and code bundles. An earlier five-exercise GUI remains available for fixed-point iteration, Cholesky systems, Newton interpolation, and Euler integration.
 
-<p align="center">
-  <img src="assets/portfolio-motion.svg" alt="Animated overview of the MATLAB numerical-method topics" width="100%" />
-</p>
+## Lab guide
 
-<p align="center">
-  <img src="assets/reviewer-card.svg" alt="Numerical Methods MATLAB reviewer card" width="100%" />
-</p>
+| Lab | Topics | MATLAB entry point |
+| --- | --- | --- |
+| 1 | Ohm's law, RC and RL time responses, circuit nodes, and bridge currents | [`run_all.m`](labs/lab1/matlab/run_all.m) |
+| 2 | Equivalent resistance, RLC impedance, and active-filter gain | [`run_all_lab2.m`](labs/lab2/matlab/run_all_lab2.m) |
+| 3 | Symbolic operations, bisection, false position, fixed-point, and Newton iteration | [`run_all_lab3.m`](labs/lab3/matlab/run_all_lab3.m) |
+| 4 | Gaussian elimination and LU decomposition | [`run_all_lab4.m`](labs/lab4/matlab/run_all_lab4.m) |
+| 5 | Lagrange interpolation, Newton divided differences, and extrapolation | [`run_all_lab5.m`](labs/lab5/matlab/run_all_lab5.m) |
+| 6 | Linear and power-law regression | [`run_all_lab6.m`](labs/lab6/matlab/run_all_lab6.m) |
+| 7 | Numerical differentiation, trapezoidal integration, and Simpson's rule | [`run_all_lab7.m`](labs/lab7/matlab/run_all_lab7.m) |
+| 8 | Euler, predictor-corrector trapezoidal, midpoint, and fourth-order Runge–Kutta methods | [`run_all_lab8.m`](labs/lab8/matlab/run_all_lab8.m) |
+| 9A | App Designer interfaces for plotting signals and functions | [Apps](labs/lab9a/matlab/) |
+| 9B | RLC impedance explorer, NMOS characteristic curves, and waveform synthesis in App Designer | [App](labs/lab9b/matlab/ThucHanhAppDesigner9B.mlapp) |
 
-This repository preserves coursework for Numerical Methods. Its main MATLAB GUI lets a reviewer select and run five prepared exercises; the accompanying PDF records the first in-class assignment.
+![Comparison of four MATLAB ODE approximations with the exact solution](docs/ode-methods.png)
 
-## Evidence map
+Lab 8 compares four fixed-step methods against the exact solution of `y' = (1 - x)y` with initial value `y(0) = 1`. At the 26 sampled nodes with a step size of 0.2, fourth-order Runge–Kutta had a maximum absolute error of 5.38 × 10⁻⁵.
 
-| Topic | Evidence |
-|---|---|
-| Fixed-point iteration | The GUI solves `x = sin(3x)` with the transformed iteration displayed in the prepared input. |
-| Cholesky solution | Two supplied positive-definite matrix and vector examples. |
-| Newton interpolation | Forward-difference interpolation using the supplied sample data. |
-| Euler method | The first-order ODE example `y' = y - x`. |
-| Assignment record | [`LuongHaiLong_22207056_BaiTap_1.pdf`](LuongHaiLong_22207056_BaiTap_1.pdf), the 11-page submitted coursework document. |
+![Resistive bridge circuit with a 10 V source and a 5-ohm bridge resistor](labs/lab1/assets/mach_cau.png)
 
-## Run and review
+Lab 1 uses this circuit to calculate the bridge current from the mesh currents.
 
-1. Open MATLAB and set `LuongHaiLong_22207056_BaiTap_2/` as the current folder.
-2. Run `LuongHaiLong_22207056_BaiTap_2`.
-3. Select one prepared problem, inspect its input values, then compare the table and plot with the relevant numerical-method assumptions.
-4. For convergence-sensitive cases, check the initial value, tolerance, step size, and conditioning before interpreting a result.
+## Run a lab
 
-## Scope and FAQ
+1. Open MATLAB R2025b or a compatible version. Install Symbolic Math Toolbox for scripts that use symbolic variables and exact arithmetic.
+2. In MATLAB, change to the selected `labs/labN/matlab` folder. Run the listed entry point. Lab 5, for example, checks that the Newton and Lagrange polynomials agree and that the polynomial interpolates all four input samples.
+3. For Lab 9, keep the app and helper files together and open the `.mlapp` file in App Designer. Run the app, then change inputs and compare the plot with the matching report.
+4. To open the earlier GUI, set [its folder](LuongHaiLong_22207056_BaiTap_2/) as the working directory and run `LuongHaiLong_22207056_BaiTap_2`.
 
-**Is this a numerical-methods library?** No. It is preserved coursework with prepared examples rather than a general-purpose MATLAB package.
+## Reports
 
-**Why is the portrait not shown here?** The original image remains in the source folder because the GUI loads it in its student-information panel. The README uses only project visuals.
+- [Submission archive](submissions/) includes the original PDFs and per-lab MATLAB ZIP files.
+- [Consolidated Labs 5–9B report](submissions/Bai5-9B_22207056/BaoCao_Bai5-9B_22207056.pdf) contains the worked examples and MATLAB listings.
+- [Original numerical methods assignment](LuongHaiLong_22207056_BaiTap_1.pdf) accompanies the earlier GUI.
 
-**Can the original source be reused for submission?** No. See [`LICENSE`](LICENSE) for the academic-integrity notice and the ownership boundary for course prompts.
+To rebuild a report, install [Typst](https://typst.app/), Times New Roman, and Cambria Math. Use `typst compile labs/lab5_9.typ labs-5-9.pdf` for the combined report or substitute a lab's `main.typ` for an individual report.
 
-The original GUI labels are retained in Vietnamese as supplied coursework source. Public README text, captions, labels, and release notes use US English. No result is represented as production software or a general-purpose numerical library.
+## FAQ
 
-## Release
+**Why are some samples outside the input range?** Lab 5 distinguishes interpolation inside the sample interval from extrapolation outside it.
 
-The [v1.0.1 portfolio release](https://github.com/lhlizdabezt/PhuongPhapTinh-Matlab/releases/tag/v1.0.1) contains the tagged source archive, assignment PDF, and line-free portfolio visuals. Details are in [`RELEASE_NOTES.md`](RELEASE_NOTES.md).
+**Why do reports and some plot labels use Vietnamese?** Original submission files retain their course language. The README, release notes, and ODE preview use American English.
 
-## Profile and contact
-
-[GitHub](https://github.com/lhlizdabezt) · [LinkedIn](https://www.linkedin.com/in/lhlizdabezt) · [Facebook](https://www.facebook.com/wageseadrake) · [Instagram](https://www.instagram.com/lhlizdabezt) · [YouTube](https://www.youtube.com/@lhlizdabezt) · [TikTok](https://www.tiktok.com/@wageseadrake) · [22207056@student.hcmus.edu.vn](mailto:22207056@student.hcmus.edu.vn) · [luonghailong.work@gmail.com](mailto:luonghailong.work@gmail.com) · [+84988114708](tel:+84988114708)
+The [latest release](https://github.com/lhlizdabezt/PhuongPhapTinh-Matlab/releases/latest) includes the combined report and source snapshot. See the [academic-use notice](LICENSE).

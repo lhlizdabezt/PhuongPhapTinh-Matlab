@@ -1,0 +1,12 @@
+clear; clc; close all;
+t = 0:0.001:0.025;
+v = 10*cos(377*t);
+i = 5*cos(377*t+pi/3);
+figure(1);
+plot(t,v,'b-',t,i,'g-'); grid on;
+xlabel('Thời gian t (s)');
+ylabel('Điện áp (V), dòng điện (A)');
+title('Điện áp và dòng điện theo thời gian');
+legend('Điện áp v','Dòng điện i');
+axis([0 0.025 -10 10]);
+print(gcf,'lab1_bai3a.png','-dpng','-r180');
