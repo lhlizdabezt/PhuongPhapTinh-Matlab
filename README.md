@@ -27,10 +27,27 @@ Lab 1 uses this circuit to calculate the bridge current from the mesh currents.
 
 ## Run a lab
 
-1. Open MATLAB R2025b or a compatible version. Install Symbolic Math Toolbox for scripts that use symbolic variables and exact arithmetic.
+1. Open MATLAB R2025b or a compatible version. Install Symbolic Math Toolbox for scripts that use symbolic variables and exact arithmetic. Install Signal Processing Toolbox for the Lab 9B triangle, square, and sawtooth waveforms.
 2. In MATLAB, change to the selected `labs/labN/matlab` folder. Run the listed entry point. Lab 5, for example, checks that the Newton and Lagrange polynomials agree and that the polynomial interpolates all four input samples.
 3. For Lab 9, keep the app and helper files together and open the `.mlapp` file in App Designer. Run the app, then change inputs and compare the plot with the matching report.
 4. To open the earlier GUI, set [its folder](LuongHaiLong_22207056_BaiTap_2/) as the working directory and run `LuongHaiLong_22207056_BaiTap_2`.
+
+## Lab 9B model checks
+
+Open the [three-tab app](labs/lab9b/matlab/ThucHanhAppDesigner9B.mlapp) and start with its default inputs. The RLC tab evaluates the impedance at 360 positive angular frequencies up to `2π` rad/s. Enter resistance in ohms, inductance in henries, and capacitance in microfarads. The default `100 Ω`, `4 H`, `1 µF` case gives `318,297.34 Ω` at `π` rad/s and `159,129.84 Ω` at `2π` rad/s. The calculation excludes zero frequency because the capacitive impedance diverges at that point.
+
+![Four Lab 9B NMOS curves with gaps separating the linear and saturation regions](docs/lab9b-mosfet.png)
+
+The NMOS tab reproduces the course equation, whose saturation expression is discontinuous at the boundary. At a gate-source voltage of `2.0 V`, the last linear point is `346.788 µA` at `1.3 V`, and the first saturation point is `694.928 µA` at `1.4 V`. Each line breaks between those samples to avoid connecting across the discontinuity. These curves illustrate the assigned model and are unsuitable for device characterization.
+
+From the repository root, reproduce the English figure in MATLAB:
+
+```matlab
+addpath('scripts');
+export_lab9b_mos_preview
+```
+
+The waveform tab draws a detail view when the requested interval spans more than 200 cycles. MATLAB R2025b checked the calculations in Labs 5–8, loaded both Lab 9A apps, and verified Lab 9B startup and control callbacks against their plotted data.
 
 ## Reports
 
@@ -44,6 +61,6 @@ To rebuild a report, install [Typst](https://typst.app/), Times New Roman, and C
 
 **Why are some samples outside the input range?** Lab 5 distinguishes interpolation inside the sample interval from extrapolation outside it.
 
-**Why do reports and some plot labels use Vietnamese?** Original submission files retain their course language. The README, release notes, and ODE preview use American English.
+**Why do reports and some plot labels use Vietnamese?** Original submission files retain their course language. The README, release notes, and plot previews use American English.
 
 The [latest release](https://github.com/lhlizdabezt/PhuongPhapTinh-Matlab/releases/latest) includes the combined report and source snapshot. See the [academic-use notice](LICENSE).
