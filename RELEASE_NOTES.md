@@ -1,3 +1,9 @@
+# Six numerical methods in MATLAB · v1.1.2
+
+The individual report extract covers six numerical methods in 34 pages. Download the compact archive for the twelve original MATLAB files, the MATLAB test, the English guide and a standard-library Python check. The Python calculation reproduced all twelve reference cases, including the 0.5 s RC charging voltage.
+
+The original report and MATLAB console messages retain their course language. The [previous release](https://github.com/lhlizdabezt/PhuongPhapTinh-Matlab/releases/tag/v1.1.1) remains available for Labs 5–9B.
+
 # Numerical methods lab verification
 
 - Add an English preview of the Lab 9B NMOS curves using the submitted MATLAB implementation. Document the course-specific discontinuity, RLC parameter units, and waveform toolbox requirement.

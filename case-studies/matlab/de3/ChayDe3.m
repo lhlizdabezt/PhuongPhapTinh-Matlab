@@ -1,0 +1,10 @@
+xa = [0.1 0.2 0.3 0.4];
+ya = [0.09983 0.19867 0.29552 0.38942];
+xq = 0.14;
+yq = Lagrange(xa, ya, xq);
+fprintf('Nội suy  p(%.2f) = %.8f\n', xq, yq);
+t = [0 1 2 3];
+v = [0 1.81 3.29 4.51];
+tq = 1.5;
+vq = Lagrange(t, v, tq);
+fprintf('Điện thế tụ  v(%.1f s) = %.6f V\n', tq, vq);

@@ -1,0 +1,10 @@
+A = [4 -1 0; -1 4 -1; 0 -1 4];
+b = [5; 5; 10];
+x = Gauss(A, b);
+fprintf('Hệ tuyến tính  x = [%.9f, %.9f, %.9f]\n', x);
+fprintf('Chuẩn vô cùng của phần dư = %.3e\n', norm(A*x-b, inf));
+G = [3/20 -1/10 -1/20; -1/10 29/200 -1/40; -1/20 -1/40 3/40];
+J = [5; 0; 2];
+V = Gauss(G, J);
+fprintf('Điện thế nút  V = [%.9f, %.9f, %.9f] V\n', V);
+fprintf('Chuẩn vô cùng của phần dư = %.3e A\n', norm(G*V-J, inf));

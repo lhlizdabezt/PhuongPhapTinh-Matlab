@@ -49,6 +49,12 @@ export_lab9b_mos_preview
 
 The waveform tab draws a detail view when the requested interval spans more than 200 cycles. MATLAB R2025b checked the calculations in Labs 5–8, loaded both Lab 9A apps, and verified Lab 9B startup and control callbacks against their plotted data.
 
+## Engineering calculations
+
+The [individual case studies](case-studies/) apply six numerical methods to twelve problems. In the RC example, a fourth-order Runge–Kutta calculation predicts 4.966310 V after 0.5 s. Compare that value with the exact charging curve using [the Python check](case-studies/check_results.py).
+
+The [34-page extract](case-studies/Numerical-Methods-Solutions.pdf) includes the derivations, code listings and plots. Start MATLAB in the case-studies folder and run `verify_exam` to check the six function and script pairs.
+
 ## Reports
 
 - [Submission archive](submissions/) includes the original PDFs and per-lab MATLAB ZIP files.
@@ -63,4 +69,4 @@ To rebuild a report, install [Typst](https://typst.app/), Times New Roman, and C
 
 **Why do reports and some plot labels use Vietnamese?** Original submission files retain their course language. The README, release notes, and plot previews use American English.
 
-The [latest release](https://github.com/lhlizdabezt/PhuongPhapTinh-Matlab/releases/latest) includes the combined report and source snapshot. See the [academic-use notice](LICENSE).
+The [case study release](https://github.com/lhlizdabezt/PhuongPhapTinh-Matlab/releases/tag/v1.1.2) includes the report extract, MATLAB code and independent checks. The [lab release](https://github.com/lhlizdabezt/PhuongPhapTinh-Matlab/releases/tag/v1.1.1) retains the combined report and source snapshot. See the [academic-use notice](LICENSE).
